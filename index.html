@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Feliz Año Nuevo, Mi Negrita Hermosa ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: linear-gradient(120deg, #ffdde1, #ee9ca7);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a2c2a;
+        }
+
+        audio {
+            display: none;
+        }
+
+        .pantalla {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            animation: fadeIn 2s ease;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.3em;
+            max-width: 700px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            background: #b11226;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .carta {
+            display: none;
+            animation: slideUp 1.5s ease forwards;
+        }
+
+        .contenedor-carta {
+            background: rgba(255,255,255,0.9);
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .media {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .media img,
+        .media video {
+            width: 260px;
+            border-radius: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .texto-carta {
+            font-size: 1.2em;
+            line-height: 1.8;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .corazones span {
+            position: fixed;
+            bottom: -50px;
+            font-size: 25px;
+            animation: subir 6s linear infinite;
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Música -->
+    <audio autoplay loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Pantalla principal -->
+    <div class="pantalla" id="inicio">
+        <h1>Feliz Año Nuevo, Mi Amor ❤️</h1>
+        <p>
+            Este nuevo año comienza con el mismo deseo de siempre:
+            seguir caminando a tu lado, tomados de la mano, soñando juntos.
+        </p>
+        <button onclick="mostrarCarta()">Abrir mi carta para ti 💌</button>
+    </div>
+
+    <!-- Carta -->
+    <div class="pantalla carta" id="carta">
+        <div class="contenedor-carta">
+
+            <div class="media">
+                <!-- FOTO -->
+                <img src="foto.jpeg" alt="Mi amor">
+
+                <!-- GIF O VIDEO -->
+                <img src="gif.gif" alt="Recuerdo hermoso">
+
+                <!--
+                <video src="video.mp4" autoplay loop muted></video>
+                -->
+            </div>
+
+            <div class="texto-carta">
+                Mi amor,
+
+                Hoy empieza un nuevo año, pero mi amor por ti no empieza ni termina aquí,
+                simplemente continúa… más fuerte, más profundo, más nuestro.
+
+                Gracias por ser mi hogar en los días difíciles,
+                mi risa en los días felices
+                y mi paz cuando el mundo se vuelve ruidoso.
+
+                Cada momento contigo es un regalo,
+                cada abrazo tuyo es un refugio,
+                y cada mirada tuya me recuerda
+                que elegí a la mujer correcta para amar todos los días de mi vida.
+
+                Este nuevo año quiero seguir construyendo sueños contigo,
+                seguir creciendo juntos,
+                seguir amándonos incluso en los silencios.
+
+                Prometo cuidarte,
+                respetarte,
+                amarte con hechos,
+                y nunca olvidar lo afortunado que soy de llamarte mi esposa.
+
+                Feliz Año Nuevo, mi amor.
+                Gracias por existir,
+                gracias por elegirme,
+                gracias por ser tú.
+
+                Con todo mi corazón,
+                Tu esposo ❤️
+            </div>
+        </div>
+    </div>
+
+    <!-- Corazones animados -->
+    <div class="corazones"></div>
+
+    <script>
+        function mostrarCarta() {
+            document.getElementById("inicio").style.display = "none";
+            document.getElementById("carta").style.display = "flex";
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement("span");
+            corazon.innerHTML = "❤️";
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.querySelector(".corazones").appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 6000);
+        }
+
+        setInterval(crearCorazon, 400);
+    </script>
+
+</body>
+</html>
